@@ -1,0 +1,105 @@
+<form id="signup-form" novalidate>
+  <fieldset disabled>
+    <legend class="sr-only">Starter demo signup</legend>
+    <div class="field">
+      <label for="signup-name">Name</label>
+      <input id="signup-name" type="text" autocomplete="name" maxlength="120" required aria-invalid="false" aria-describedby="name-error" placeholder="Your name" />
+      <p class="field-error" id="name-error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="signup-email">Email</label>
+      <input id="signup-email" type="email" autocomplete="email" maxlength="254" required aria-invalid="false" aria-describedby="email-error" placeholder="you@example.com" />
+      <p class="field-error" id="email-error" aria-live="polite"></p>
+    </div>
+    <button class="button button-primary submit" type="submit">Try the demo signup</button>
+  </fieldset>
+  <p class="form-note">Demo only. Your details stay on this page.</p>
+  <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+  <noscript><p class="form-note">Enable JavaScript to try the demo signup.</p></noscript>
+</form>
+
+<script>
+  declare global {
+    interface Window {
+      dataLayer: unknown[];
+    }
+  }
+
+  const form = document.querySelector<HTMLFormElement>('#signup-form')!;
+  const fields = form.querySelector('fieldset')!;
+  const name = form.querySelector<HTMLInputElement>('#signup-name')!;
+  const email = form.querySelector<HTMLInputElement>('#signup-email')!;
+  const nameError = form.querySelector<HTMLElement>('#name-error')!;
+  const emailError = form.querySelector<HTMLElement>('#email-error')!;
+  const status = form.querySelector<HTMLElement>('.form-status')!;
+  let submitted = false;
+
+  function initializeAnalytics() {
+    if (!Array.isArray(window.dataLayer)) window.dataLayer = [];
+  }
+
+  function recordSignup() {
+    try {
+      initializeAnalytics();
+      window.dataLayer.push({event: "generate_lead", plan: "starter"})
+    } catch {
+      // A third-party queue can fail after accepting an event. Leave it intact and do not retry.
+    }
+  }
+
+  try {
+    initializeAnalytics();
+  } catch {
+    // An unavailable analytics queue does not disable the form.
+  }
+
+  function setError(input: HTMLInputElement, error: HTMLElement, message: string) {
+    input.setAttribute('aria-invalid', String(Boolean(message)));
+    error.textContent = message;
+  }
+
+  function validateName() {
+    return name.value.trim() ? '' : 'Enter your name.';
+  }
+
+  function validateEmail() {
+    if (!email.value.trim()) return 'Enter your email address.';
+    const [local = '', domain = ''] = email.value.split('@');
+    const validLocal = local.length <= 64 && !local.startsWith('.') &&
+      !local.endsWith('.') && !local.includes('..');
+    return email.validity.valid && validLocal && domain.includes('.')
+      ? '' : 'Enter a valid email address.';
+  }
+
+  name.addEventListener('input', () => {
+    if (nameError.textContent) setError(name, nameError, validateName());
+  });
+  email.addEventListener('input', () => {
+    if (emailError.textContent) setError(email, emailError, validateEmail());
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (submitted) return;
+
+    const nameMessage = validateName();
+    const emailMessage = validateEmail();
+    setError(name, nameError, nameMessage);
+    setError(email, emailError, emailMessage);
+
+    if (nameMessage || emailMessage) {
+      (nameMessage ? name : email).focus();
+      return;
+    }
+
+    submitted = true;
+    form.reset();
+    fields.disabled = true;
+    fields.hidden = true;
+    status.textContent = 'Demo signup complete. Thanks for trying Versalo!';
+    status.focus();
+    recordSignup();
+  });
+
+  fields.disabled = false;
+</script>

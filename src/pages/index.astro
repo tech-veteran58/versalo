@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Brand from '../components/Brand.astro';
+import Storefront from '../components/Storefront.astro';
+import Benefits from '../components/Benefits.astro';
+import SignupForm from '../components/SignupForm.astro';
+---
+<BaseLayout>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <Brand />
+      <nav aria-label="Main navigation">
+        <a class="nav-benefits" href="#benefits">Benefits</a>
+        <a class="button button-outline" href="#pricing">View pricing</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> TRANSLATION FOR SHOPIFY</p>
+        <h1 id="hero-title">Sell in 30 languages by Friday</h1>
+        <p class="hero-description">Translate your Shopify store into 30 languages in one click. Give more shoppers the confidence to buy from you in their own language.</p>
+        <a class="button button-primary" href="#pricing">Get started</a>
+      </div>
+      <Storefront />
+    </section>
+    <Benefits />
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap pricing-grid">
+        <div class="pricing-intro">
+          <p class="eyebrow"><span></span> PRICING</p>
+          <h2 id="pricing-title">One plan.<br /> More places to sell.</h2>
+          <p>Give your Shopify storefront a local voice with one-click translation.</p>
+        </div>
+        <article class="pricing-card" aria-labelledby="starter-title">
+          <h3 id="starter-title">Starter</h3>
+          <p class="price"><strong>$19</strong><span>/month</span></p>
+          <p class="plan-detail"><span aria-hidden="true">✓</span> One-click translation into 30 languages</p>
+          <SignupForm />
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><Brand /><p>Translation for Shopify stores.</p></div></footer>
+</BaseLayout>
